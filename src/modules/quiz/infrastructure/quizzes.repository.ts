@@ -5,7 +5,7 @@ import { SETTINGS } from '../../../core/settings/settings';
 import { Game } from '../domain/game.entity';
 import { GameQuestion, GameQuestionList } from '../domain/game-question.entity';
 import { Player, PlayerList } from '../domain/player.entity';
-import { PlayerAnswer } from '../domain/player-answer.entity';
+import { PlayerAnswer, PlayerAnswerList } from '../domain/player-answer.entity';
 import { Question, QuestionList } from '../domain/question.entity';
 import { UserGameStatistics } from '../domain/user-game-statistics.entity';
 import { GameStatusDomainDTO } from '../domain/domain-dto/game-status.domain-dto';
@@ -123,6 +123,15 @@ export class QuizzesRepository {
   /*Метод для подсчета ответов игрока по ID игрока в БД.*/
   public async countPlayerAnswersByPlayerId(playerId: string): Promise<number> {
     return await this.playerAnswersRepository.countBy({ playerId });
+  }
+
+  /*Метод для поиска ответов игрока вместе с вопросами в игре по ID игрока в БД.*/
+  public async findPlayerAnswerListByPlayerId(playerId: string): Promise<PlayerAnswerList> {
+    return await this.playerAnswersRepository.find({
+      where: { playerId },
+      relations: { gameQuestion: true },
+      order: { gameQuestion: { position: 'ASC' } },
+    });
   }
 
   /*Метод для поиска игровой статистики пользователя его ID в БД.*/

@@ -22,10 +22,13 @@
     "migration:generate": "cross-env NODE_ENV=development typeorm-ts-node-commonjs migration:generate -d ./src/migrations/config/typeorm.config.ts",
     "migration:run": "cross-env NODE_ENV=development typeorm-ts-node-commonjs migration:run -d ./src/migrations/config/typeorm.config.ts",
     "migration:revert": "cross-env NODE_ENV=development typeorm-ts-node-commonjs migration:revert -d ./src/migrations/config/typeorm.config.ts",
-    "migration:create": "cross-env NODE_ENV=development typeorm-ts-node-commonjs migration:create "
+    "migration:create": "cross-env NODE_ENV=development typeorm-ts-node-commonjs migration:create ",
+    "redis:up": "docker compose --env-file .env.development.local up -d",
+    "redis:down": "docker compose stop"
   },
   "dependencies": {
     "@nestjs-modules/mailer": "^4.0.0",
+    "@nestjs/bullmq": "^12.0.2",
     "@nestjs/common": "^12.0.1",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.0.1",
@@ -39,11 +42,13 @@
     "@nestjs/typeorm": "^12.0.3",
     "@node-rs/argon2": "^2.2.2",
     "bcrypt": "^6.0.0",
+    "bullmq": "^6.7.12",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "cookie-parser": "^1.4.7",
     "date-fns": "^4.4.0",
     "dotenv": "^18.0.10",
+    "ioredis": "^6.1.1",
     "nodemailer": "^10.6.2",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",

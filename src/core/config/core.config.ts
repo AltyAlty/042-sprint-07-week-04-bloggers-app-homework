@@ -37,6 +37,8 @@ export class CoreConfig {
     this.POSTGRESQL_DB_PASSWORD = this.configService.get('POSTGRESQL_DB_PASSWORD');
     this.DB_NAME = this.configService.get('DB_NAME');
     this.TEST_DB_NAME = this.configService.get('TEST_DB_NAME');
+    this.REDIS_HOST = this.configService.get('REDIS_HOST');
+    this.REDIS_PORT = Number(this.configService.get('REDIS_PORT'));
 
     this.IS_SWAGGER_ENABLED = configValidationUtils.convertToBoolean(
       this.configService.get('IS_SWAGGER_ENABLED')
@@ -100,6 +102,14 @@ export class CoreConfig {
   @IsNotEmpty({ message: '$property must not be empty' })
   @Trim()
   TEST_DB_NAME: string;
+
+  @IsString({ message: '$property must be a string' })
+  @IsNotEmpty({ message: '$property must not be empty' })
+  @Trim()
+  REDIS_HOST: string;
+
+  @IsNumber({}, { message: '$property must be a number' })
+  REDIS_PORT: number;
 
   @IsBoolean({ message: `$property must be: ${configValidationUtils.getEnumValues(BooleanInput).join(', ')}` })
   IS_SWAGGER_ENABLED: boolean;

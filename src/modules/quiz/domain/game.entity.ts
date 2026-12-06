@@ -66,9 +66,9 @@ export class Game {
     this.startGameDate = new Date();
   }
 
-  public finish(): void {
+  public finish(date: Date): void {
     this.status = GameStatusDomainDTO.Finished;
-    this.finishGameDate = new Date();
+    this.finishGameDate = date;
   }
 }
 

@@ -72,6 +72,7 @@ export enum DomainExceptionCode {
   /*Player answers.*/
   CannotSendPlayerAnswerWithoutActiveGame = 901,
   CannotSendPlayerAnswerWhenAllQuestionsAreAnswered = 902,
+  CannotSendPlayerAnswerWhenGameIsAlreadyFinished = 903,
 }
 
 /*Класс исключений для доменного слоя.*/

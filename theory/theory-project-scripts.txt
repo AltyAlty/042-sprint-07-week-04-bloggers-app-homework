@@ -81,4 +81,10 @@ cross-env NODE_ENV=development typeorm-ts-node-commonjs migration:revert -d ./sr
 21. Создание пустого файла миграции:
 cross-env NODE_ENV=development typeorm-ts-node-commonjs migration:create
 
+22. Запуск или перезапуск Docker-контейнера:
+docker compose --env-file .env.development.local up -d
+
+23. Выключение Docker-контейнера:
+docker compose stop
+
 /*--------------------------------------------------------------------------------------------------------------------*/

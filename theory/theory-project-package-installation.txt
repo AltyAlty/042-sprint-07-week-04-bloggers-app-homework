@@ -148,5 +148,8 @@
 46. Установка @nestjs/testing: pnpm add -D @nestjs/testing
 47. Установка Supertest: pnpm add -D supertest
 48. Установка типов для Supertest: pnpm add -D @types/supertest
+49. Установка ioredis: pnpm add ioredis
+50. Установка BullMQ: pnpm add bullmq
+51. Установка @nestjs/bullmq: pnpm add @nestjs/bullmq
 
 /*--------------------------------------------------------------------------------------------------------------------*/

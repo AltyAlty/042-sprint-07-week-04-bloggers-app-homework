@@ -91,6 +91,7 @@ export const SETTINGS = {
   QUIZ_GAME_SETTINGS_JOINED_PLAYER_POSITION: 2,
   QUIZ_GAME_SETTINGS_POINTS_PER_CORRECT_ANSWER: 1,
   QUIZ_GAME_SETTINGS_BONUS_POINTS: 1,
+  QUIZ_GAME_SETTINGS_TIME_TO_ANSWER_WHEN_OPPONENT_FINISHED_IN_MS: 10000,
   QUIZ_GAME_SETTINGS_DEFAULT_QUESTIONS: [
     { body: 'Please say 1', correctAnswers: ['1', 'one', 'One'] },
     { body: 'Please say 2', correctAnswers: ['2', 'two', 'Two'] },

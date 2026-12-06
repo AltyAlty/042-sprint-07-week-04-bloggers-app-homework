@@ -1,3 +1,4 @@
+import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { APP_FILTER } from '@nestjs/core';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -45,6 +46,13 @@ import { DomainExceptionFilter } from './core/exception-filters/domain/domain.ex
       useFactory: (coreConfig: CoreConfig) => [
         { ttl: coreConfig.REQUEST_RATE_LIMIT_TTL * 1000, limit: coreConfig.REQUEST_RATE_LIMIT },
       ],
+    }),
+    BullModule.forRootAsync({
+      imports: [CoreModule],
+      inject: [CoreConfig],
+      useFactory: (coreConfig: CoreConfig) => ({
+        connection: { host: coreConfig.REDIS_HOST, port: coreConfig.REDIS_PORT },
+      }),
     }),
     BlogModule,
     UserModule,

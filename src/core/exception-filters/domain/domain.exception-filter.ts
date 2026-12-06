@@ -86,6 +86,7 @@ export class DomainExceptionFilter implements ExceptionFilter {
       case DomainExceptionCode.CannotJoinOrCreateGameWhileUserHasUnfinishedExistingGame:
       case DomainExceptionCode.CannotSendPlayerAnswerWithoutActiveGame:
       case DomainExceptionCode.CannotSendPlayerAnswerWhenAllQuestionsAreAnswered:
+      case DomainExceptionCode.CannotSendPlayerAnswerWhenGameIsAlreadyFinished:
       case DomainExceptionCode.CannotGetGameBecauseUserIsNotParticipant:
         return HttpStatus.FORBIDDEN;
 
